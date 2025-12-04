@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata Pribadi</title>
+    <title>Biodata Pribadi - DANGER</title>
     <style>
-        /* Keyframes untuk animasi getaran */
+        /* Keyframes untuk Animasi Kedip (Blink) pada Judul */
+        @keyframes blink {
+            0%, 100% { opacity: 1; } /* Muncul penuh */
+            50% { opacity: 0; }    /* Hilang */
+        }
+        
+        /* Keyframes untuk Animasi Getaran (Hanya untuk referensi, TIDAK DIPAKAI di .container) */
         @keyframes shake {
             0% { transform: translate(1px, 1px) rotate(0deg); }
             10% { transform: translate(-1px, -2px) rotate(-1deg); }
@@ -20,35 +26,57 @@
             100% { transform: translate(1px, -2px) rotate(-1deg); }
         }
 
-        /* CSS Sederhana untuk Styling */
+        /* CSS Styling Utama */
         body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background-color: black;
+            font-family: 'Arial Black', sans-serif; /* Mengganti font yang lebih tebal */
+            margin: 0;
+            padding: 20px;
+            background-color: #0d0d0d; /* Hitam gelap */
             color: white;
-            /* Pastikan body mengisi seluruh viewport untuk animasi */
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         .container {
             max-width: 700px;
-            margin: auto;
-            background: red;
+            width: 90%;
+            background: #cc0000; /* Merah menyala */
             padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8); /* Bayangan merah menyala */
+            border: 3px solid white;
             
-            /* Menambahkan animasi getaran ke container */
-            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) infinite;
+            /* Animasi Getaran (Hanya Berjalan 1 Kali untuk Efek Kejutan) */
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) 1;
             transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
-            perspective: 1000px;
         }
         h1 {
             text-align: center;
             color: black;
-            border-bottom: 2px solid #0056b3;
+            font-size: 3em;
+            margin-top: 0;
             padding-bottom: 10px;
             margin-bottom: 20px;
+            
+            /* Menerapkan Animasi Kedip (Blink) pada Judul */
+            animation: blink 0.7s step-end infinite;
+        }
+        h2 {
+            color: black;
+            border-bottom: 2px solid black;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        hr {
+            border-color: black;
+            margin: 20px 0;
+        }
+        p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            color: black;
         }
         .profile-photo {
             text-align: center;
@@ -57,21 +85,30 @@
         .profile-photo img {
             width: 150px;
             height: 150px;
-            border-radius: 50%; /* Membuat foto berbentuk lingkaran */
+            border-radius: 50%; 
             object-fit: cover;
-            border: 5px solid #ccc;
+            border: 5px solid black;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
         }
         .biodata-item {
             display: flex;
             margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px dashed black;
+        }
+        .biodata-item:last-child {
+            border-bottom: none;
         }
         .label {
             font-weight: bold;
-            width: 120px;
+            width: 150px; /* Lebar label ditingkatkan */
             color: white;
+            text-shadow: 1px 1px 1px black;
         }
         .value {
             flex-grow: 1;
+            color: black;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -79,6 +116,7 @@
     
     <audio id="backgroundAudio" autoplay loop muted>
         <source src="test.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
     </audio>
 
     <script>
@@ -87,70 +125,66 @@
 
         // Fungsi yang akan dijalankan saat pengguna melakukan klik pertama
         function unmuteAudio() {
-            if (audio.muted) {
+            if (audio) {
                 audio.muted = false; // Matikan mute
-                // Opsional: Hapus event listener ini setelah berhasil unmute
+                // Hapus event listener ini setelah berhasil unmute agar tidak berulang
                 document.removeEventListener('click', unmuteAudio);
             }
         }
 
         // Tambahkan event listener untuk mendeteksi interaksi pengguna (misalnya klik)
-        document.addEventListener('click', unmuteAudio);
-        
-        // PENTING: Panggil .play() secara eksplisit (opsional tapi membantu)
-        // audio.play().catch(error => {
-        //    console.log("Autoplay diblokir:", error);
-        // });
+        if (audio) {
+            document.addEventListener('click', unmuteAudio);
+        }
         
     </script>
-
     <div class="container">
-        <h1><b>DANGER</b></h1>
+        <h1><b>DANGER!</b></h1>
         
         <div class="profile-photo">
-            <img src="ika.jpeg" alt="Foto Profil">
+            <img src="ika.jpeg" alt="Foto Profil"> 
         </div>
 
         <hr> 
+        
         <div class="biodata-item">
-            <div class="label">Name</div>
+            <div class="label">Nama Lengkap</div>
             <div class="value">: Siti Zulaika</div>
         </div>
 
         <div class="biodata-item">
-            <div class="label">Country/City</div>
-            <div class="value">: Indonesian/Tanjung Balai</div>
+            <div class="label">Negara/Kota</div>
+            <div class="value">: Indonesia / Tanjung Balai</div>
         </div>
 
         <div class="biodata-item">
-            <div class="label">Ip Addres</div>
+            <div class="label">Alamat IP</div>
             <div class="value">: 192.168.463.399</div>
         </div>
         
         <div class="biodata-item">
-            <div class="label">Job</div>
-            <div class="value">: Cashier</div>
+            <div class="label">Pekerjaan</div>
+            <div class="value">: Kasir</div>
         </div>
 
         <div class="biodata-item">
-            <div class="label">Email</div>
+            <div class="label">Alamat Email</div>
             <div class="value">: -</div>
         </div>
 
         <div class="biodata-item">
-            <div class="label">Number Phone</div>
+            <div class="label">Nomor Telepon</div>
             <div class="value">: +62 831-7237-1322</div>
         </div>
         
         <hr>
 
-        <h2><b>Mail:</b></h2>
+        <h2><b>Pesan Rahasia (Mail):</b></h2>
         <p>
-            Virus
+            **Peringatan:** Ini adalah pesan yang terinfeksi Virus
         </p>
-        <br>
         <p>
-            Malwave
+            **Ancaman:** Deteksi adanya Malwave
         </p>
 
     </div>
