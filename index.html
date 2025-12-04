@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biodata Pribadi - DANGER</title>
     <style>
-        /* Keyframes untuk Animasi Kedip (Blink) pada Judul */
+        /* ... (CSS Anda di sini, tidak ada perubahan) ... */
         @keyframes blink {
-            0%, 100% { opacity: 1; } /* Muncul penuh */
-            50% { opacity: 0; }    /* Hilang */
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
         
-        /* Keyframes untuk Animasi Getaran (Hanya untuk referensi, TIDAK DIPAKAI di .container) */
         @keyframes shake {
             0% { transform: translate(1px, 1px) rotate(0deg); }
             10% { transform: translate(-1px, -2px) rotate(-1deg); }
@@ -26,12 +25,11 @@
             100% { transform: translate(1px, -2px) rotate(-1deg); }
         }
 
-        /* CSS Styling Utama */
         body {
-            font-family: 'Arial Black', sans-serif; /* Mengganti font yang lebih tebal */
+            font-family: 'Arial Black', sans-serif;
             margin: 0;
             padding: 20px;
-            background-color: #0d0d0d; /* Hitam gelap */
+            background-color: #0d0d0d;
             color: white;
             min-height: 100vh;
             display: flex;
@@ -41,13 +39,12 @@
         .container {
             max-width: 700px;
             width: 90%;
-            background: #cc0000; /* Merah menyala */
+            background: #cc0000;
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8); /* Bayangan merah menyala */
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
             border: 3px solid white;
             
-            /* Animasi Getaran (Hanya Berjalan 1 Kali untuk Efek Kejutan) */
             animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) 1;
             transform: translate3d(0, 0, 0);
             backface-visibility: hidden;
@@ -60,7 +57,6 @@
             padding-bottom: 10px;
             margin-bottom: 20px;
             
-            /* Menerapkan Animasi Kedip (Blink) pada Judul */
             animation: blink 0.7s step-end infinite;
         }
         h2 {
@@ -101,7 +97,7 @@
         }
         .label {
             font-weight: bold;
-            width: 150px; /* Lebar label ditingkatkan */
+            width: 150px;
             color: white;
             text-shadow: 1px 1px 1px black;
         }
@@ -126,8 +122,15 @@
         // Fungsi yang akan dijalankan saat pengguna melakukan klik pertama
         function unmuteAudio() {
             if (audio) {
-                audio.muted = false; // Matikan mute
-                // Hapus event listener ini setelah berhasil unmute agar tidak berulang
+                // 1. Matikan mute
+                audio.muted = false; 
+                
+                // 2. Panggil play() secara eksplisit setelah interaksi pengguna
+                audio.play().catch(error => {
+                    console.error("Gagal memutar audio:", error);
+                }); 
+                
+                // 3. Hapus event listener agar fungsi ini hanya dipanggil sekali
                 document.removeEventListener('click', unmuteAudio);
             }
         }
